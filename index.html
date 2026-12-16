@@ -375,6 +375,96 @@ button.small { padding: 6px 12px; font-size: 13px; min-height: 36px; border-radi
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 hr { border: 0; border-top: 1px solid #ece4d8; margin: 18px 0; }
+
+
+/* ---------- 視覺整理：清爽自然系 ---------- */
+:root {
+  --primary-purple: #6f9277; --light-purple: #edf4ed; --dark-purple: #365b43;
+  --ink: #293b30; --muted: #78877c; --line: #e4ebe3; --red: #b65353;
+}
+body { background: #f4f7f2; color: var(--ink); }
+header { background: rgba(248,251,247,.92); border-bottom: 1px solid #e5ece3; padding: 13px 22px; }
+header h1 { color: #355b42; letter-spacing: .2px; }
+main { max-width: 1040px; padding: 24px 22px 36px; }
+.card, .flower-journey-card, .other-wishes-card {
+  border: 1px solid #e7ede5; border-radius: 22px;
+  box-shadow: 0 5px 22px rgba(44,70,48,.055);
+}
+.card { padding: 24px; }
+button { border-radius: 13px; }
+button:not(.secondary):not(.danger) { background: #456f50; }
+button.secondary { background: #edf2eb; color: #405b46; }
+button.danger { background: #fff0ed; color: #ad4c46; }
+input, select, textarea { border-color: #dce6da; border-radius: 12px; background: #fcfdfb; }
+input:focus, select:focus, textarea:focus { border-color: #82a58a; box-shadow: 0 0 0 3px rgba(111,146,119,.14); }
+.home-layout { grid-template-columns: 1.25fr 1fr; gap: 20px; }
+.home-balance-card { background: linear-gradient(140deg, #6f9277, #426b4d); border-radius: 24px; box-shadow: 0 10px 26px rgba(66,107,77,.18); }
+.flower-journey-card { padding: 22px; }
+.stamp-grid { background: #f7faf5; border-color: #dce8d9; }
+.stamp-cell { border-color: #d9e3d6; border-radius: 13px; }
+.stamp-cell.filled { border-color: #9ab99d; background: #f0f7ef; }
+.stamp-cell.filled .stamp-icon { color: #6f9b72; }
+.stamp-cell.filled .stamp-label { color: #47764d; }
+.wish-container { background: linear-gradient(145deg, #fffdf5, #fbf7e9); border-color: #eee7d2; border-radius: 22px; box-shadow: 0 5px 22px rgba(105,91,48,.07); }
+.other-wishes-card { padding: 20px; }
+.wish-item-row { border-color: #e8ede5; background: #fbfcfa; }
+.wish-item-row.selected { border-color: #9bb89d; background: #f0f6ef; }
+.home-actions { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.home-action { min-height: 88px; border-radius: 18px; box-shadow: 0 5px 16px rgba(44,70,48,.09); }
+.home-action.add { background: linear-gradient(135deg,#6f9877,#4f7958); }
+.home-action.deduct { background: linear-gradient(135deg,#d98278,#b95e58); color:#fff; }
+.home-action.redeem { background: linear-gradient(135deg,#d6a957,#bd8b37); }
+#menuToggle { background: #e9f1e7; color: #3f6548; }
+#sideDrawer { background: #fbfdf9; }
+.drawer-item.active { background: #edf4ed; color: #365b43; }
+.reward { border-color: #e7ede5; border-radius: 14px; }
+.tx { border-bottom-color: #edf1eb; }
+.page-heading button { background: #eaf1e8; color: #3d6045; }
+@media (max-width: 768px) {
+  main { padding: 16px 14px 28px; }
+  .home-layout { grid-template-columns: 1fr; }
+  .home-actions { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .home-action { min-height: 82px; padding: 10px 5px; font-size: 15px; }
+  .home-action small { font-size: 10px; }
+  .card { padding: 19px; border-radius: 19px; }
+  .home-balance-card { padding: 23px; }
+}
+@media (max-width: 380px) { .home-action small { display: none; } }
+
+
+/* 強制覆蓋左側選單所有綠色樣式 */
+#sideDrawer, aside#sideDrawer {
+  background: #fffaf7 !important;
+  color: #625753 !important;
+  border-right: 1px solid #eee3dc !important;
+}
+#sideDrawer .drawer-brand { border-bottom: 1px solid #eee3dc !important; }
+#sideDrawer .drawer-brand strong { color: #765b60 !important; }
+#sideDrawer .drawer-brand span { color: #9a8983 !important; }
+#sideDrawer .drawer-item,
+#sideDrawer button.drawer-item {
+  background: transparent !important;
+  color: #625753 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#sideDrawer .drawer-item:hover,
+#sideDrawer button.drawer-item:hover {
+  background: #f8f0ec !important;
+  color: #805b61 !important;
+}
+#sideDrawer .drawer-item.active,
+#sideDrawer button.drawer-item.active {
+  background: #f3e7e5 !important;
+  color: #895b63 !important;
+}
+#sideDrawer .drawer-item.settings { border-top: 1px solid #eee3dc !important; }
+#menuToggle, body #menuToggle {
+  background: #f3e9e5 !important;
+  color: #805b61 !important;
+  border: 1px solid #eadbd5 !important;
+}
+
 </style>
 </head>
 <body>
@@ -470,7 +560,8 @@ hr { border: 0; border-top: 1px solid #ece4d8; margin: 18px 0; }
       </div>
 
       <div class="home-actions">
-        <button class="home-action add" onclick="showTab('add')"><span class="action-icon">＋</span><span>加點</span><small>獎勵孩子的好表現</small></button>
+        <button class="home-action add" onclick="showTab('add')"><span class="action-icon">＋</span><span>加點</span><small>獎勵好表現</small></button>
+        <button class="home-action deduct" onclick="showTab('deduct')"><span class="action-icon">－</span><span>扣點</span><small>記錄點數扣除</small></button>
         <button class="home-action redeem" onclick="showTab('redeem')"><span class="action-icon">🎁</span><span>兌換</span><small>換取喜歡的獎勵</small></button>
       </div>
       <div id="appStatus" class="status muted"></div>
@@ -485,6 +576,22 @@ hr { border: 0; border-top: 1px solid #ece4d8; margin: 18px 0; }
         <label for="addNote">原因或備註</label>
         <input id="addNote" maxlength="200" placeholder="例如：自己收好玩具">
         <div class="actions"><button onclick="addPoints()">確認加點</button></div>
+      </div>
+    </section>
+
+    <section id="tab-deduct" class="hidden">
+      <div class="page-heading"><button onclick="showTab('home')">←</button><h2>幫孩子扣點</h2></div>
+      <div class="card">
+        <p class="muted" style="margin-top:0">輸入要扣除的點數與原因，系統會保留紀錄，之後也可以在交易紀錄中復原。</p>
+        <div class="reward" style="background:#fff4f2;border-color:#f3d8d3">
+          <div><strong>目前可用點數</strong><small>扣點後不得低於 0 點</small></div>
+          <strong id="deductBalance" style="font-size:22px;color:#b74d4d">0 點</strong>
+        </div>
+        <label for="deductPointsInput">扣除點數</label>
+        <input id="deductPointsInput" type="number" min="1" max="100000" step="1" placeholder="例如：5">
+        <label for="deductNote">扣點原因／備註</label>
+        <input id="deductNote" maxlength="200" placeholder="例如：未完成約定的家事">
+        <div class="actions"><button class="danger" onclick="deductPoints()">確認扣點</button></div>
       </div>
     </section>
 
@@ -767,7 +874,7 @@ function closeDrawer() {
 }
 
 function showTab(name) {
-  const tabs = ['home', 'add', 'redeem', 'calculator', 'history', 'rules', 'backup'];
+  const tabs = ['home', 'add', 'deduct', 'redeem', 'calculator', 'history', 'rules', 'backup'];
   tabs.forEach(tab => {
     const section = $('tab-' + tab);
     if (section) section.classList.toggle('hidden', tab !== name);
@@ -791,6 +898,7 @@ function render() {
 
   $('balance').textContent = appData.balance;
   $('redeemBalance').textContent = appData.balance;
+  $('deductBalance').textContent = appData.balance + ' 點';
   $('initialPoints').value = appData.initialPoints ?? 0;
 
   const txs = appData.transactions || [];
@@ -1082,6 +1190,32 @@ async function addPoints() {
   try {
     await postAction('addPoints', { points, item: note || '手動加點', note });
     $('addPoints').value = '';$('addNote').value = '';
+  } catch (e) { status(e.message, true); }
+}
+
+async function deductPoints() {
+  const points = Number($('deductPointsInput').value);
+  const note = $('deductNote').value.trim();
+
+  if (!Number.isInteger(points) || points <= 0 || points > 100000) {
+    status('請輸入 1 至 100000 的整數點數', true);
+    return;
+  }
+  if (!appData || points > appData.balance) {
+    status('目前點數不足，無法扣點', true);
+    return;
+  }
+  if (!note) {
+    status('請填寫扣點原因，方便日後查詢紀錄', true);
+    $('deductNote').focus();
+    return;
+  }
+  if (!confirm(`確定扣除 ${points} 點？原因：${note}`)) return;
+
+  try {
+    await postAction('deductPoints', { points, item: note, note });
+    $('deductPointsInput').value = '';
+    $('deductNote').value = '';
   } catch (e) { status(e.message, true); }
 }
 
